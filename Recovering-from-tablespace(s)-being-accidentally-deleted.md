@@ -16,8 +16,25 @@ When you realize you've accidentally deleted important data, it's crucial to act
     Create a bit-by-bit copy (disk image) of the entire drive or partition containing the database files.
     Use tools like dd on Unix-like systems or disk imaging software.
 
-Example command (be extremely careful with this): Goes without saying but, make sure /path/to/disk_image.img is not on the same drive as the one you are trying to recover from...
+One can do this with `dd` (be extremely careful with this): 
+
+make sure `/path/to/disk_image.img` is not on the same drive as the one you are trying to recover from...
 
 ```bash
 sudo dd if=/dev/sdb of=/path/to/database_image.img bs=1M status=progress
 ```
+
+
+# Scanning for pages
+
+Let's first recover any pages that still have a valid checksum from the disk. This can be done using `page_extractor` from this package.
+
+```bash
+page_extractor --by-tablespace [-o <Output Directory>] <DiskImage>
+```
+
+It might take a while to scan through the entire disk image, it assumes the underlying file system has a 4K or smaller block size, and the 16K InnoDB pages are stored physically contiguously on the disk. Note that this may become not true in some circumstances, but recovering those might be extremely difficult and or time consuming.
+
+After this, you should see `<Output Directory>/BY_TABLESAPCE` folder has a bunch of pages file inside. 
+each file contain the set of pages that belong to that tablespace. 
+
