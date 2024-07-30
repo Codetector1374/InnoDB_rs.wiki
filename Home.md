@@ -5,4 +5,4 @@ Understanding InnoDB Storage
 
 Before diving into the recovery process, it's crucial to have a basic understanding of how InnoDB stores data on disk. This knowledge will help you better comprehend the recovery techniques used by InnoDB_rs.
 
-- [InnoDB Disk Layout](InnoDB Disk Structures)
+- [InnoDB Disk Layout](https://github.com/Codetector1374/InnoDB_rs/wiki/InnoDB-Disk-Structures)
