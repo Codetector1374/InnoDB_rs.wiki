@@ -43,3 +43,10 @@ each file contain the set of pages that belong to that tablespace.
 
 If you have `file_per_table=on` in your MySQL settings, you should have exactly 1 table on each `per-table tablespace`.
 We now want to recover the primary index from each tablespace. This information can be obtained by parsing the system tablespace, but if that information is unfortunately lost, we can do some "guess work", usually the largest index in a table space would be the primary index as it stores all the columns.
+
+For each tablespace, you should run `page_extractor` again, this time with `--extract_index_pages`, the command woul
+
+```bash
+page_extractor --by-tablespace [-o <index-tablespace_1>] <00001.pages>
+```
+
