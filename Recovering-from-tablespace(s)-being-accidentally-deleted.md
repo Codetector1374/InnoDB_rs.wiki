@@ -50,3 +50,18 @@ For each tablespace, you should run `page_extractor` again, this time with `--ex
 page_extractor --by-tablespace [-o <index-tablespace_1>] <00001.pages>
 ```
 
+# Parsing Tables
+Once the extraction is done, you should have multiple indices in `index-tablespace_XXXX` folder for each table space. You can now use 
+`page_explorer` along with a SQL file with a single `create table` statement to explore the data as if it comes from that table.
+
+To inspect a couple pages, try running with the following
+
+```bash
+page_explorer --limit 1 -t <path/to/create_table.sql> -v <INDEX PAGE FILE>
+```
+
+Once it looks correct, you want to extract all entries to a single json file:
+
+```bash
+page_explorer -o <OUTPUT.json> -t <path/to/create_table.sql> <INDEX PAGE FILE>
+```
