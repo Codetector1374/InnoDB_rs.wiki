@@ -38,3 +38,8 @@ It might take a while to scan through the entire disk image, it assumes the unde
 After this, you should see `<Output Directory>/BY_TABLESAPCE` folder has a bunch of pages file inside. 
 each file contain the set of pages that belong to that tablespace. 
 
+
+# Scanning for index within each page
+
+If you have `file_per_table=on` in your MySQL settings, you should have exactly 1 table on each `per-table tablespace`.
+We now want to recover the primary index from each tablespace. This information can be obtained by parsing the system tablespace, but if that information is unfortunately lost, we can do some "guess work", usually the largest index in a table space would be the primary index as it stores all the columns.
